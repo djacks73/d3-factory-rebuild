@@ -10,7 +10,7 @@
       // let the app take it from there. The query string (?ref=...) is kept.
       (function () {
         var parts = window.location.pathname.split('/').filter(Boolean)
-        var routes = ['join', 'login', 'leads', 'factory', 'notifications', 'admin']
+        var routes = ['join', 'login', 'home', 'leads', 'factory', 'notifications', 'admin', 'community', 'sdas', 'announcements', 'events', 'resources', 'profile']
         var last = parts.length ? parts[parts.length - 1] : ''
         var route = routes.indexOf(last) !== -1 ? last : 'join'
         // Drop the last segment (the route name, or an unknown path) -
