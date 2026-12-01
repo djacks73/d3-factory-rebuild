@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>D3 Factory</title>
+    <script>
+      // GitHub Pages serves this file for any path it does not know. The app
+      // routes by hash (#/leads, #/factory, ...), so turn a real path like
+      // /d3-factory-rebuild/factory into /d3-factory-rebuild/#/factory and
+      // let the app take it from there. The query string (?ref=...) is kept.
+      (function () {
+        var parts = window.location.pathname.split('/').filter(Boolean)
+        var routes = ['join', 'login', 'leads', 'factory']
+        var last = parts.length ? parts[parts.length - 1] : ''
+        var route = routes.indexOf(last) !== -1 ? last : 'join'
+        // Drop the last segment (the route name, or an unknown path) -
+        // what remains is the site's base: '/d3-factory-rebuild/' on
+        // GitHub Pages project hosting, '/' at a domain root.
+        var rest = parts.slice(0, -1)
+        var base = rest.length ? '/' + rest.join('/') + '/' : '/'
+        window.location.replace(
+          base + window.location.search + '#/' + route
+        )
+      })()
+    </script>
+  </head>
+  <body>
+    <p>Loading...</p>
+  </body>
+</html>
